@@ -1,4 +1,4 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Host, Prop, h, render } from '@stencil/core';
 import { format } from '../../utils/utils';
 
 @Component({
@@ -22,11 +22,20 @@ export class MyComponent {
    */
   @Prop() last: string;
 
+  @Prop() button: boolean = true;
+
   private getText(): string {
     return format(this.first, this.middle, this.last);
   }
 
+  openModal() {
+    render(<my-modal />, top.document.body);
+  }
+
   render() {
-    return <div>Hello, World! I'm {this.getText()}</div>;
+    return <Host>
+      <div>Hello, World! I'm {this.getText()}</div>
+      {this.button && <button onClick={this.openModal}>Open modal</button>}
+    </Host>;
   }
 }

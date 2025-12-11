@@ -8,6 +8,10 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
     interface MyComponent {
         /**
+          * @default true
+         */
+        "button": boolean;
+        /**
           * The first name
          */
         "first": string;
@@ -20,6 +24,8 @@ export namespace Components {
          */
         "middle": string;
     }
+    interface MyModal {
+    }
 }
 declare global {
     interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
@@ -28,12 +34,23 @@ declare global {
         prototype: HTMLMyComponentElement;
         new (): HTMLMyComponentElement;
     };
+    interface HTMLMyModalElement extends Components.MyModal, HTMLStencilElement {
+    }
+    var HTMLMyModalElement: {
+        prototype: HTMLMyModalElement;
+        new (): HTMLMyModalElement;
+    };
     interface HTMLElementTagNameMap {
         "my-component": HTMLMyComponentElement;
+        "my-modal": HTMLMyModalElement;
     }
 }
 declare namespace LocalJSX {
     interface MyComponent {
+        /**
+          * @default true
+         */
+        "button"?: boolean;
         /**
           * The first name
          */
@@ -47,8 +64,11 @@ declare namespace LocalJSX {
          */
         "middle"?: string;
     }
+    interface MyModal {
+    }
     interface IntrinsicElements {
         "my-component": MyComponent;
+        "my-modal": MyModal;
     }
 }
 export { LocalJSX as JSX };
@@ -56,6 +76,7 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "my-modal": LocalJSX.MyModal & JSXBase.HTMLAttributes<HTMLMyModalElement>;
         }
     }
 }
